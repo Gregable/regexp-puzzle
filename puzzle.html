@@ -152,6 +152,19 @@ label120 {
 .label {
   color: black;
 }
+#win-overlay {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, .65);
+  color: white;
+  font-size: 32px;
+  text-align: center;
+  z-index: 10;
+  pointer-events: none;
+}
 
 
 input {
@@ -214,6 +227,19 @@ function updateLabels(hexId) {
     var label = document.getElementById(labelIds[i]);
     updateLabel(label);
   }
+  updateSolvedStatus();
+}
+
+function updateSolvedStatus() {
+  var puzzleLabels = document.querySelectorAll('[id^="a-"], [id^="b-"], [id^="c-"]');
+  var solved = puzzleLabels.length > 0;
+  for (var i = 0; i < puzzleLabels.length; i++) {
+    if (puzzleLabels[i].className !== 'successlabel') {
+      solved = false;
+      break;
+    }
+  }
+  document.getElementById('win-overlay').style.display = solved ? 'flex' : 'none';
 }
 
 function updateLabel(label) {
@@ -329,6 +355,9 @@ function catchKeyDown(e) {
 </script>
 </head>
 <body onLoad="init()" onKeyDown="catchKeyDown()">
+<div id="win-overlay" role="status" aria-live="polite">
+  <div>Congratulations!<br>You have solved the puzzle</div>
+</div>
 <h1 style="float:left">Regexp Puzzle</h1>
 <div style="width: 800px; text-align: center">
 <a href="javascript:rotateCounter()" class=button>&#8634;</a>
